@@ -1,0 +1,180 @@
+
+/* Signup button */
+
+.signup-btn {
+  background: #2864d7;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 6px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Popup background */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Popup container */
+
+.registration-modal {
+  width: 750px;
+  max-width: 100%;
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Heading */
+
+.registration-modal h1 {
+  text-align: center;
+  font-size: 36px;
+  margin: 0 0 35px;
+  color: black;
+}
+
+/* Close icon */
+
+.close-btn {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  background: none;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Form row */
+
+.form-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  column-gap: 15px;
+  margin-bottom: 25px;
+}
+
+.form-row label {
+  font-size: 19px;
+  text-align: right;
+  color: black;
+}
+
+.form-row input {
+  width: 100%;
+  height: 55px;
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 18px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.form-row input:focus {
+  border-color: #2864d7;
+}
+
+/* Phone */
+
+.phone-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.phone-field span {
+  font-size: 17px;
+  padding: 16px 12px;
+  background: #eee;
+  border-radius: 6px;
+}
+
+/* Error */
+
+.form-row small {
+  grid-column: 2;
+  color: red;
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+/* Submit */
+
+.submit-btn {
+  width: calc(100% - 155px);
+  margin-left: 155px;
+  padding: 15px;
+
+  background-color: #2864d7;
+  color: white;
+
+  border: none;
+  border-radius: 7px;
+
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background-color: #174db5;
+}
+
+/* Success */
+
+.success-message {
+  text-align: center;
+  color: green;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+  .registration-modal {
+    padding: 25px 15px;
+  }
+
+  .registration-modal h1 {
+    font-size: 26px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .form-row label {
+    text-align: left;
+  }
+
+  .form-row small {
+    grid-column: 1;
+  }
+
+  .submit-btn {
+    width: 100%;
+    margin-left: 0;
+  }
+
+}

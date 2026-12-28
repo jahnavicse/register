@@ -1,0 +1,174 @@
+
+<!-- Signup Button -->
+
+<button class="signup-btn" (click)="openPopup()">
+  Signup
+</button>
+
+<!-- Registration Popup -->
+
+@if (showPopup) {
+
+  <div class="modal-overlay">
+
+    <div class="registration-modal">
+
+      <button
+        type="button"
+        class="close-btn"
+        (click)="closePopup()">
+        &times;
+      </button>
+
+      <h1>User Registration</h1>
+
+      <form
+        [formGroup]="registrationForm"
+        (ngSubmit)="onSubmit()">
+
+        <!-- Name -->
+
+        <div class="form-row">
+          <label>Name</label>
+
+          <input
+            type="text"
+            placeholder="Name"
+            formControlName="name">
+
+          @if (registrationForm.get('name')?.touched &&
+               registrationForm.get('name')?.invalid) {
+            <small>Name is required</small>
+          }
+        </div>
+
+        <!-- Surname -->
+
+        <div class="form-row">
+          <label>Surname</label>
+
+          <input
+            type="text"
+            placeholder="Surname"
+            formControlName="surname">
+
+          @if (registrationForm.get('surname')?.touched &&
+               registrationForm.get('surname')?.invalid) {
+            <small>Surname is required</small>
+          }
+        </div>
+
+        <!-- Phone -->
+
+        <div class="form-row">
+          <label>Phone</label>
+
+          <div class="phone-field">
+            <span>+91</span>
+
+            <input
+              type="tel"
+              placeholder="Phone Number"
+              formControlName="phone"
+              maxlength="10">
+          </div>
+
+          @if (registrationForm.get('phone')?.touched &&
+               registrationForm.get('phone')?.invalid) {
+            <small>Enter a valid 10-digit phone number</small>
+          }
+        </div>
+
+        <!-- Email -->
+
+        <div class="form-row">
+          <label>Email</label>
+
+          <input
+            type="email"
+            placeholder="Email"
+            formControlName="email">
+
+          @if (registrationForm.get('email')?.touched &&
+               registrationForm.get('email')?.invalid) {
+            <small>Enter a valid email address</small>
+          }
+        </div>
+
+        <!-- User ID -->
+
+        <div class="form-row">
+          <label>User ID</label>
+
+          <input
+            type="text"
+            placeholder="User ID"
+            formControlName="userId">
+
+          @if (registrationForm.get('userId')?.touched &&
+               registrationForm.get('userId')?.invalid) {
+            <small>User ID is required</small>
+          }
+        </div>
+
+        <!-- Password -->
+
+        <div class="form-row">
+          <label>Password</label>
+
+          <input
+            type="password"
+            placeholder="Password"
+            formControlName="password">
+
+          @if (registrationForm.get('password')?.touched &&
+               registrationForm.get('password')?.invalid) {
+            <small>
+              Password must contain 8-12 characters,
+              uppercase, lowercase, number and special character.
+            </small>
+          }
+        </div>
+
+        <!-- Confirm Password -->
+
+        <div class="form-row">
+          <label>Confirm Password</label>
+
+          <input
+            type="password"
+            placeholder="Confirm Password"
+            formControlName="confirmPassword">
+
+          @if (registrationForm.get('confirmPassword')?.touched &&
+               registrationForm.get('confirmPassword')?.hasError('required')) {
+            <small>Confirm Password is required</small>
+          }
+
+          @if (registrationForm.get('confirmPassword')?.touched &&
+               registrationForm.hasError('passwordMismatch')) {
+            <small>Passwords do not match</small>
+          }
+        </div>
+
+        <!-- Submit Button -->
+
+        <button type="submit" class="submit-btn">
+          Submit
+        </button>
+
+        <!-- Success Message -->
+
+        @if (submitted) {
+          <div class="success-message">
+            User registered successfully!
+          </div>
+        }
+
+      </form>
+
+    </div>
+
+  </div>
+
+}
